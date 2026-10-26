@@ -1,0 +1,12 @@
+/* Surface container variables are defined with light-dark() and follow the backend color scheme */
+.easyconf-shared-configuration {
+    padding: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--typo3-surface-container-primary), var(--typo3-surface-container-primary-text) 25%);
+    border-radius: var(--typo3-component-border-radius, 4px);
+    background-color: var(--typo3-surface-container-primary);
+    color: var(--typo3-surface-container-primary-text);
+}
+
+.easyconf-shared-configuration > :last-child {
+    margin-bottom: 0;
+}

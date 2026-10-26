@@ -25,6 +25,18 @@
 			<trans-unit id="selectPage" resname="selectPage">
 				<source>Select page "%s"</source>
 			</trans-unit>
+			<trans-unit id="sharedConfiguration.title" resname="sharedConfiguration.title">
+				<source>Shared configuration</source>
+			</trans-unit>
+			<trans-unit id="sharedConfiguration.infoTitle" resname="sharedConfiguration.infoTitle">
+				<source>Affects multiple sites</source>
+			</trans-unit>
+			<trans-unit id="sharedConfiguration.description" resname="sharedConfiguration.description">
+				<source>This configuration is shared by multiple sites. Changes made here affect all sites using it.</source>
+			</trans-unit>
+			<trans-unit id="sites.title" resname="sites.title">
+				<source>Sites</source>
+			</trans-unit>
 			<trans-unit id="switchTemplateModule" resname="switchTemplateModule">
 				<source>Switch to template module</source>
 			</trans-unit>

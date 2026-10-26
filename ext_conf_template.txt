@@ -16,3 +16,6 @@
 # cat=basic/; type=string; label=Backend module styling file path: Optional styling of backend module
     moduleStylingFilePath =
 
+
+# cat=basic/; type=int+; label=Shared configuration root page id: Root page of a site whose configuration is shared by multiple sites. Shown first in its own section for admins, hidden for other users (0 = disabled)
+    sharedConfigurationRootPageId = 0

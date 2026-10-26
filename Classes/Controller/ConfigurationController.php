@@ -39,6 +39,8 @@ class ConfigurationController extends ActionController
 
     protected bool $multipleTypes = false;
 
+    protected int $sharedConfigurationRootPageId = 0;
+
     public function __construct(
         protected readonly ModuleTemplateFactory $moduleTemplateFactory,
         protected readonly ConfigurationRepository $configurationRepository,
@@ -51,12 +53,14 @@ class ConfigurationController extends ActionController
     public function initializeAction(): void
     {
         parent::initializeAction();
+        $this->pageRenderer->addCssFile('EXT:easyconf/Resources/Public/Css/Module.css');
         $extensionConfig = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Configuration\ExtensionConfiguration::class)->get('easyconf');
         $moduleStylingFilepath = is_array($extensionConfig) ? ($extensionConfig['moduleStylingFilePath'] ?? null) : null;
         if (is_string($moduleStylingFilepath) && $moduleStylingFilepath !== '') {
             $this->pageRenderer->addCssFile($moduleStylingFilepath);
         }
         $this->hidePageNavigation = is_array($extensionConfig) ? (bool)($extensionConfig['hidePageNavigation'] ?? false) : false;
+        $this->sharedConfigurationRootPageId = is_array($extensionConfig) ? (int)($extensionConfig['sharedConfigurationRootPageId'] ?? 0) : 0;
         $this->multipleTypes = count($GLOBALS['TCA']['tx_easyconf_configuration']['types']) > 1;
         $this->pageUid = (int)($this->request->getQueryParams()['id'] ?? 0);
         if($this->pageUid > 0) {
@@ -71,12 +75,21 @@ class ConfigurationController extends ActionController
 
     public function infoAction(): ResponseInterface
     {
+        $sites = $this->getSitesData();
+        $sharedSite = null;
+        foreach ($sites as $key => $site) {
+            if ($this->isSharedConfigurationSite($site)) {
+                $sharedSite = $site;
+                unset($sites[$key]);
+            }
+        }
         $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
         $moduleTemplate->assignMultiple([
             'pageUid' => $this->pageUid,
             'templateUid' => $this->templateUid ?? null,
             'queryParams' => $this->request->getQueryParams(),
-            'sites' => $this->getSitesData(),
+            'sharedSite' => $sharedSite,
+            'sites' => array_values($sites),
             'agency' => $this->getAgencyData(),
             'isAdmin' => $GLOBALS['BE_USER']->isAdmin(),
             'types' => $GLOBALS['TCA']['tx_easyconf_configuration']['types'],
@@ -152,7 +165,18 @@ class ConfigurationController extends ActionController
             },
             $this->siteFinder->getAllSites()
         );
-        return array_filter($sites, static fn (array $site): bool => $site !== []);
+        $sites = array_filter($sites, static fn (array $site): bool => $site !== []);
+        // The shared configuration affects multiple sites and is reserved for admins
+        if (!$GLOBALS['BE_USER']->isAdmin()) {
+            $sites = array_filter($sites, fn (array $site): bool => !$this->isSharedConfigurationSite($site));
+        }
+        return $sites;
+    }
+
+    protected function isSharedConfigurationSite(array $site): bool
+    {
+        return $this->sharedConfigurationRootPageId > 0
+            && ($site['rootPageUid'] ?? 0) === $this->sharedConfigurationRootPageId;
     }
 
     public static function createConfiguration(int $pid): array

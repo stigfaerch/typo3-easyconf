@@ -33,7 +33,25 @@
 </f:section>
 
 <f:section name="options">
+    <f:if condition="{sharedSite}">
+        <div class="easyconf-shared-configuration mb-4">
+            <h2>{f:translate(key: 'sharedConfiguration.title')}</h2>
+            <f:be.infobox state="1" title="{f:translate(key: 'sharedConfiguration.infoTitle')}">
+                {f:translate(key: 'sharedConfiguration.description')}
+            </f:be.infobox>
+            <f:render section="site" arguments="{site: sharedSite, types: types, isAdmin: isAdmin}" />
+        </div>
+        <h2>{f:translate(key: 'sites.title')}</h2>
+    </f:if>
     <f:for each="{sites}" as="site">
+        <f:render section="site" arguments="{_all}" />
+    </f:for>
+    <f:if condition="{isAdmin}">
+        <a class="btn btn-primary mb-2" href="{be:moduleLink(route: 'web_ts', arguments: '{id: pageUid}')}">{f:translate(key: 'switchTemplateModule')}</a>
+    </f:if>
+</f:section>
+
+<f:section name="site">
         <f:if condition="{types -> f:count()} > 1">
             <f:then>
                 <h2>{site.rootPageTitle}</h2>
@@ -70,11 +88,6 @@
                 </be:link.editRecord>
             </f:else>
         </f:if>
-
-    </f:for>
-    <f:if condition="{isAdmin}">
-        <a class="btn btn-primary mb-2" href="{be:moduleLink(route: 'web_ts', arguments: '{id: pageUid}')}">{f:translate(key: 'switchTemplateModule')}</a>
-    </f:if>
 </f:section>
 
 
