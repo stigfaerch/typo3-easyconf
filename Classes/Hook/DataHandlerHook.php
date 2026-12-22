@@ -161,9 +161,8 @@ class DataHandlerHook implements SingletonInterface
             return;
         }
         foreach (self::$configurationData['formFields'] as $formFieldName => $formFieldValue) {
-            if (
-                strpos($formFieldValue, 'NEW') === false
-            ) {
+            // Nullable fields are submitted as null
+            if (!is_string($formFieldValue) || !str_contains($formFieldValue, 'NEW')) {
                 continue;
             }
             $mixedUids = GeneralUtility::trimExplode(',', $formFieldValue, true);
