@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -52,7 +54,9 @@ class HelpText extends AbstractFieldType
     public function addProperties(): array
     {
         $this->headerTag = $this->headerTag !== '' ? $this->headerTag : (TcaBuilderUtility::getHeaderTagConfig()['tag'] ?? 'h3');
-        $this->headerTagAttributes = $this->headerTagAttributes ?? TcaBuilderUtility::getHeaderTagConfig()['attributes'] ?? ['class' => 'form-section-headline'];
+        $this->headerTagAttributes = $this->headerTagAttributes ??
+            TcaBuilderUtility::getHeaderTagConfig()['additionalAttributes'] ??
+            ['class' => 'form-section-headline'];
         $field = self::randomIdIfNull($this->field);
         return [
             'property' => 'staticText_' . $field,
@@ -60,6 +64,7 @@ class HelpText extends AbstractFieldType
             'helpHeader' => $this->header,
             'headerTag' => $this->headerTag,
             'headerTagAttributes' => $this->headerTagAttributes,
+            'width' => $this->width,
             'config' => [
                 'type' => 'staticText',
             ],
