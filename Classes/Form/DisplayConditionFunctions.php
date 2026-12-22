@@ -46,7 +46,7 @@ class DisplayConditionFunctions
         } else {
             $row = $params['record'] ?? $params['row'];
             if (($row['uid'] ?? false) && ($row['pid'] ?? false)) {
-                return (int)BackendUtility::getTSCpid('tx_news_domain_model_news', $row['uid'], $row['pid'])[0];
+                return (int)BackendUtility::getTSCpid('tx_easyconf_configuration', $row['uid'], $row['pid'])[0];
             }
         }
         throw new Exception('pid could not be found', 1707305656);
