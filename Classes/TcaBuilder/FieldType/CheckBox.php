@@ -1,5 +1,12 @@
 <?php
 
+/*
+ * This file is part of the composer package buepro/typo3-easyconf.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
 namespace Buepro\Easyconf\TcaBuilder\FieldType;
 
 class CheckBox extends AbstractFieldType
@@ -9,19 +16,19 @@ class CheckBox extends AbstractFieldType
     protected array $options = [];
     protected null|array|bool $invertStateDisplay = null;
 
-    public function setCols(int|string $cols): CheckBox
+    public function setCols(int|string $cols): self
     {
         $this->cols = $cols;
         return $this;
     }
 
-    public function setInvertStateDisplay(bool|array $invertStateDisplay = true): CheckBox
+    public function setInvertStateDisplay(bool|array $invertStateDisplay = true): self
     {
         $this->invertStateDisplay = $invertStateDisplay;
         return $this;
     }
 
-    public function options(array $data): CheckBox
+    public function options(array $data): self
     {
         $this->options = $data;
         return $this;

@@ -35,7 +35,7 @@ final class Mapping
 
     public static function create(string $mapper, string $path, string $fieldPrefix = ''): static
     {
-        return new Mapping($path, $fieldPrefix, $mapper);
+        return new self($path, $fieldPrefix, $mapper);
     }
 
     public static function forConstants(string $path, string $fieldPrefix = ''): static
@@ -63,13 +63,13 @@ final class Mapping
         return $this->properties;
     }
 
-    public function withProperties(array $properties): Mapping
+    public function withProperties(array $properties): self
     {
         $this->properties = $properties;
         return $this;
     }
 
-    public function with(FieldTypeInterface ...$properties): Mapping
+    public function with(FieldTypeInterface ...$properties): self
     {
         $this->properties = $properties;
         return $this;

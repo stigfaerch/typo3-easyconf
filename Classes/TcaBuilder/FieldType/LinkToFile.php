@@ -1,12 +1,19 @@
 <?php
 
+/*
+ * This file is part of the composer package buepro/typo3-easyconf.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
 namespace Buepro\Easyconf\TcaBuilder\FieldType;
 
 class LinkToFile extends AbstractFieldType
 {
     protected array $allowedFileExtensions = [];
 
-    public function allowedFileExtensions(array $allowedFileExtensions): LinkToFile
+    public function allowedFileExtensions(array $allowedFileExtensions): self
     {
         $this->allowedFileExtensions = $allowedFileExtensions;
         return $this;

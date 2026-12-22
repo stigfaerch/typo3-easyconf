@@ -15,7 +15,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 class LinkImagePreview extends AbstractNode
 {
 
-    public function __construct(private readonly \TYPO3\CMS\Core\LinkHandling\LinkService $linkService, private readonly \TYPO3\CMS\Core\Resource\ResourceFactory $resourceFactory) {}
+    public function __construct(private readonly \TYPO3\CMS\Core\LinkHandling\LinkService $linkService, private readonly \TYPO3\CMS\Core\Resource\ResourceFactory $resourceFactory)
+    {
+    }
 
     /**
      * @inheritDoc
@@ -31,7 +33,7 @@ class LinkImagePreview extends AbstractNode
                 ])->getPublicUrl();
             } elseif (strtolower($file->getExtension()) === 'svg') {
                 $fileObject = $this->resourceFactory->getFileObjectFromCombinedIdentifier($file->getCombinedIdentifier());
-                if($fileObject !== null && $fileObject->getPublicUrl() !== null){
+                if ($fileObject !== null && $fileObject->getPublicUrl() !== null) {
                     $thumbUrl = $GLOBALS['TYPO3_REQUEST']->getUri()->getScheme() . '://' . $GLOBALS['TYPO3_REQUEST']->getUri()->getHost() . urldecode($fileObject->getPublicUrl());
                 }
             } else {

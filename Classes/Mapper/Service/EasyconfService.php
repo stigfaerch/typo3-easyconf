@@ -21,7 +21,9 @@ class EasyconfService implements SingletonInterface, MapperServiceInterface
 {
     protected array $configuration = [];
     protected array $fields = [];
-    public function __construct(private readonly \TYPO3\CMS\Core\Database\ConnectionPool $connectionPool) {}
+    public function __construct(private readonly \TYPO3\CMS\Core\Database\ConnectionPool $connectionPool)
+    {
+    }
 
     public function init(int $pageUid): self
     {

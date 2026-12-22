@@ -23,7 +23,6 @@ return [
             ConfigurationController::class => ['edit', 'info'],
         ],
 
-
         'position' => ['before' => 'site_configuration'],
         'workspaces' => 'live',
         'navigationComponent' => $hideNavigation ? '' : '@typo3/backend/page-tree/page-tree-element',

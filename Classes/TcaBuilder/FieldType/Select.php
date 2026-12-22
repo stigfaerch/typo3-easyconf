@@ -1,10 +1,17 @@
 <?php
 
+/*
+ * This file is part of the composer package buepro/typo3-easyconf.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
 namespace Buepro\Easyconf\TcaBuilder\FieldType;
 
 class Select extends AbstractFieldType
 {
-    public function options(array $data): Select
+    public function options(array $data): self
     {
         $items = $this->convertOptionsToItemsArray($data);
         $config = [

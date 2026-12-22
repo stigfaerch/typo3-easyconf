@@ -29,18 +29,18 @@ abstract class AbstractSiteConfigurationService implements SingletonInterface, M
     protected array $siteData = [];
     protected string $configFileName = 'config.yaml';
 
-
     public function __construct(
         #[Autowire('%env(TYPO3:configPath)%/sites')]
         protected string $configPath,
-        readonly protected SiteConfiguration $siteConfiguration,
-        readonly protected SiteWriter $siteWriter
-    ) {}
+        protected readonly SiteConfiguration $siteConfiguration,
+        protected readonly SiteWriter $siteWriter
+    ) {
+    }
 
     public function init(int $pageUid): self
     {
-//        $this->siteConfiguration = GeneralUtility::makeInstance(SiteConfiguration::class);
-//        $this->siteWriter = GeneralUtility::makeInstance(SiteWriter::class);
+        //        $this->siteConfiguration = GeneralUtility::makeInstance(SiteConfiguration::class);
+        //        $this->siteWriter = GeneralUtility::makeInstance(SiteWriter::class);
         $sites = $this->siteConfiguration->getAllExistingSites();
         $indexedSites = [];
         foreach ($sites as $site) {

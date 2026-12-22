@@ -80,7 +80,6 @@ class PaletteAndSingleContainer extends \TYPO3\CMS\Backend\Form\Container\Palett
                 ];
             }
 
-
             // Render fields
             for ($counter = 0; $counter < $numberOfItems; $counter++) {
                 $element = $fields[$counter];
@@ -90,12 +89,8 @@ class PaletteAndSingleContainer extends \TYPO3\CMS\Backend\Form\Container\Palett
                     }
                 } else {
 
-
-
                     // @NOTE - this is the inserted code
                     $this->manipulateColClass($colClass, $element);
-
-
 
                     $result[] = '<div class="form-group t3js-formengine-validation-marker t3js-formengine-palette-field ' . $colClass . '">';
                     $result[] =     $element['fieldHtml'];

@@ -22,7 +22,6 @@ use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Exception;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Site\Entity\Site;
-use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\ArrayUtility;
 use TYPO3\CMS\Core\Utility\Exception\MissingArrayPathException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -48,7 +47,8 @@ class ConfigurationController extends ActionController
         protected readonly DatabaseService $databaseService,
         protected readonly PageRenderer $pageRenderer,
         private readonly \TYPO3\CMS\Core\Site\SiteFinder $siteFinder,
-    ) {}
+    ) {
+    }
 
     public function initializeAction(): void
     {
@@ -63,7 +63,7 @@ class ConfigurationController extends ActionController
         $this->sharedConfigurationRootPageId = is_array($extensionConfig) ? (int)($extensionConfig['sharedConfigurationRootPageId'] ?? 0) : 0;
         $this->multipleTypes = count($GLOBALS['TCA']['tx_easyconf_configuration']['types']) > 1;
         $this->pageUid = (int)($this->request->getQueryParams()['id'] ?? 0);
-        if($this->pageUid > 0) {
+        if ($this->pageUid > 0) {
             $this->templateUid = intval($this->databaseService->getField('sys_template', 'uid', ['pid' => $this->pageUid]));
             $this->configuration = $this->databaseService->getRecord('tx_easyconf_configuration', ['pid' => $this->pageUid]);
             $this->hiddenPageNavigationHandling();

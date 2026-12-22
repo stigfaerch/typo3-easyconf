@@ -11,7 +11,6 @@ namespace Buepro\Easyconf\Form\FieldInformation;
 
 use Buepro\Easyconf\Mapper\TypoScriptConstantMapper;
 use TYPO3\CMS\Backend\Form\AbstractNode;
-use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;

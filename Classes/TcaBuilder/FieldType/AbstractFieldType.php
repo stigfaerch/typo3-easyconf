@@ -1,5 +1,12 @@
 <?php
 
+/*
+ * This file is part of the composer package buepro/typo3-easyconf.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
 namespace Buepro\Easyconf\TcaBuilder\FieldType;
 
 class AbstractFieldType implements FieldTypeInterface
@@ -19,7 +26,7 @@ class AbstractFieldType implements FieldTypeInterface
 
     protected array $config = [];
 
-    public function __construct(readonly ?string $field = null)
+    public function __construct(public readonly ?string $field = null)
     {
     }
 
@@ -38,25 +45,25 @@ class AbstractFieldType implements FieldTypeInterface
         return $this->properties;
     }
 
-    public function default(mixed $default = null): AbstractFieldType
+    public function default(mixed $default = null): self
     {
         $this->default = $default;
         return $this;
     }
 
-    public function label(string $label): AbstractFieldType
+    public function label(string $label): self
     {
         $this->label = $label;
         return $this;
     }
 
-    public function helpText(string $helpText): AbstractFieldType
+    public function helpText(string $helpText): self
     {
         $this->helpText = $helpText;
         return $this;
     }
 
-    public function properties(array $properties): AbstractFieldType
+    public function properties(array $properties): self
     {
         $this->properties = array_replace_recursive($this->properties, $properties);
         return $this;
@@ -77,13 +84,13 @@ class AbstractFieldType implements FieldTypeInterface
         return is_null($id) ? bin2hex(random_bytes(5)) : $id;
     }
 
-//    public static function buildPropertyArray(string $field, array $config, array $propertiesModify = [], string $helpText = ''): array
-//    {
-//        static::addFieldInformationConfiguration($config);
-//        static::addFieldWizardConfiguration($config);
-//        $properties = ['property' => $field, 'helpText' => $helpText, 'config' => $config];
-//        return array_replace_recursive($properties, $propertiesModify);
-//    }
+    //    public static function buildPropertyArray(string $field, array $config, array $propertiesModify = [], string $helpText = ''): array
+    //    {
+    //        static::addFieldInformationConfiguration($config);
+    //        static::addFieldWizardConfiguration($config);
+    //        $properties = ['property' => $field, 'helpText' => $helpText, 'config' => $config];
+    //        return array_replace_recursive($properties, $propertiesModify);
+    //    }
 
     /**
      * @param string $helpText
@@ -115,7 +122,6 @@ class AbstractFieldType implements FieldTypeInterface
         $propConfig = ['property' => $this->getField(), 'helpText' => $helpText, 'config' => $config];
         return array_replace_recursive($propConfig, $properties);
     }
-
 
     public static function addFieldInformationConfiguration(array &$config): void
     {
@@ -154,7 +160,7 @@ class AbstractFieldType implements FieldTypeInterface
      */
     public function convertOptionsToItemsArray(array $options, string|int $keyForKey = 'value', string|int $keyForValue = 'label', null|bool|array $invertStateDisplay = null): array
     {
-        if(is_bool($invertStateDisplay)){
+        if (is_bool($invertStateDisplay)) {
             $invertStateDisplay = [$invertStateDisplay];
         }
         if (is_array($options[0] ?? null)) {

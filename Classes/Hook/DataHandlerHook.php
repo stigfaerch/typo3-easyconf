@@ -108,14 +108,14 @@ class DataHandlerHook implements SingletonInterface
             GeneralUtility::makeInstance(ServiceManager::class)->init($pageUid)
         ) {
             foreach ($columns as $columnName => $columnConfig) {
-                    $path = TcaUtility::getMappingPath($columnName);
-                    $class = TcaUtility::getMappingClass($columnName);
+                $path = TcaUtility::getMappingPath($columnName);
+                $class = TcaUtility::getMappingClass($columnName);
                 if (
                     $path !== null &&
                     $class !== null && class_exists($class)
                 ) {
                     $mapperInstance = GeneralUtility::makeInstance($class);
-                    if($mapperInstance instanceof MapperInterface) {
+                    if ($mapperInstance instanceof MapperInterface) {
 
                         // Buffer all properties visible in the form
                         if (isset($data[$columnName])) {

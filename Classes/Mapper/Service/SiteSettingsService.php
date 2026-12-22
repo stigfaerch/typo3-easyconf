@@ -20,7 +20,7 @@ class SiteSettingsService extends AbstractSiteConfigurationService
     public function load(): array
     {
 
-        if($this->getSite() !== null) {
+        if ($this->getSite() !== null) {
             $site = $this->siteConfiguration->resolveAllExistingSites(false)[$this->getSite()->getIdentifier()] ?? null;
             if ($site !== null) {
                 return $site->getSettings()->getAll();
@@ -32,7 +32,7 @@ class SiteSettingsService extends AbstractSiteConfigurationService
 
     public function write(array $siteData): void
     {
-        if($this->getSite() !== null){
+        if ($this->getSite() !== null) {
             $yamlFileContents = Yaml::dump($siteData, 99, 2);
             if (!GeneralUtility::writeFile($this->configPath . '/' . $this->getSite()->getIdentifier() . '/settings.yaml', $yamlFileContents, true)) {
                 throw new SiteConfigurationWriteException('Unable to write site settings in sites/' . $this->getSite()->getIdentifier() . '/' . 'settings.yaml', 1590487012);

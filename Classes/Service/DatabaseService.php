@@ -15,7 +15,9 @@ use TYPO3\CMS\Core\Exception;
 
 class DatabaseService
 {
-    public function __construct(private readonly \TYPO3\CMS\Core\Database\ConnectionPool $connectionPool) {}
+    public function __construct(private readonly \TYPO3\CMS\Core\Database\ConnectionPool $connectionPool)
+    {
+    }
 
     public function getField(string $table, string $field, array $constraint): false|string|int|float
     {
@@ -60,7 +62,7 @@ class DatabaseService
         );
 
         $record = $this->getRecord($table, ['uid' => (int)$connection->lastInsertId()]);
-        if(is_array($record) && $record !== []) {
+        if (is_array($record) && $record !== []) {
             return $record;
         } else {
             throw new Exception('Failed to retrieve newly created record', 1772525795);
