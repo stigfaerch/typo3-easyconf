@@ -128,9 +128,6 @@ Methods
 ``buildConfiguration(): void``
     Build the final TCA configuration
 
-``setClearCacheForSite(): static``
-    Enable site cache clearing when this type is saved
-
 Palette Class
 =============
 
@@ -463,7 +460,15 @@ Here's a comprehensive example showing various features:
 
     use Buepro\Easyconf\TcaBuilder\TcaBuilder;
     use Buepro\Easyconf\Service\Mapping;
-    use Buepro\Easyconf\TcaBuilder\FieldType\*;
+    use Buepro\Easyconf\TcaBuilder\FieldType\CheckBox;
+    use Buepro\Easyconf\TcaBuilder\FieldType\ColorPicker;
+    use Buepro\Easyconf\TcaBuilder\FieldType\HelpText;
+    use Buepro\Easyconf\TcaBuilder\FieldType\Input;
+    use Buepro\Easyconf\TcaBuilder\FieldType\InputWithValuePicker;
+    use Buepro\Easyconf\TcaBuilder\FieldType\Linebreak;
+    use Buepro\Easyconf\TcaBuilder\FieldType\Number;
+    use Buepro\Easyconf\TcaBuilder\FieldType\RadioButtons;
+    use Buepro\Easyconf\TcaBuilder\FieldType\Select;
     use Buepro\Easyconf\Utility\TcaBuilderUtility;
 
     $fonts = [
@@ -476,7 +481,7 @@ Here's a comprehensive example showing various features:
     $builder->init('LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf');
 
     // Set global header tag configuration
-    TcaBuilderUtility::setHeaderTagConfig('h2', ['styling' => 'font-weight:bold;']);
+    TcaBuilderUtility::setHeaderTagConfig('h2', ['style' => 'font-weight:bold;']);
 
     $builder->createType(0)
         ->init('EXT:my_extension/Resources/Public/Icons/appearance.svg')
@@ -556,7 +561,7 @@ Configure global header tag styling for palettes:
 ..  code-block:: php
 
     TcaBuilderUtility::setHeaderTagConfig('h2', [
-        'styling' => 'font-weight:bold; color: #333;',
+        'style' => 'font-weight:bold; color: #333;',
         'class' => 'palette-header'
     ]);
 
