@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -74,11 +76,6 @@ class TcaBuilder
             ]],
             TcaUtility::getColumns($this->propertyMap, $this->l10nFile)
         );
-    }
-
-    public function setClearCache(): void
-    {
-
     }
 
     /**

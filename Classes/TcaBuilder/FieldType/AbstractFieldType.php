@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -83,14 +85,6 @@ class AbstractFieldType implements FieldTypeInterface
     {
         return is_null($id) ? bin2hex(random_bytes(5)) : $id;
     }
-
-    //    public static function buildPropertyArray(string $field, array $config, array $propertiesModify = [], string $helpText = ''): array
-    //    {
-    //        static::addFieldInformationConfiguration($config);
-    //        static::addFieldWizardConfiguration($config);
-    //        $properties = ['property' => $field, 'helpText' => $helpText, 'config' => $config];
-    //        return array_replace_recursive($properties, $propertiesModify);
-    //    }
 
     /**
      * @param string $helpText

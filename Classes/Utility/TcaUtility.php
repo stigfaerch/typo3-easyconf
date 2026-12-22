@@ -91,13 +91,13 @@ class TcaUtility
     ): array {
         $properties = GeneralUtility::trimExplode(',', $propertyList);
         $fields = self::getFields($properties, $fieldPrefix, $fieldList);
-        $fieldLabelMap = $modify !== [] ? array_combine($fields, $modify) : [];
+        $fieldModifyMap = $modify !== [] ? array_combine($fields, $modify) : [];
         return [
             'mapper' => $mapper,
             'path' => $path,
             'propertyFieldMap' => array_combine($properties, $fields),
             'fieldPropertyMap' => array_combine($fields, $properties),
-            'fieldModifyMap' => $fieldLabelMap,
+            'fieldModifyMap' => $fieldModifyMap,
         ];
     }
 
@@ -107,7 +107,7 @@ class TcaUtility
         foreach ($propertyMaps as $propertyMap) {
             foreach ($propertyMap['fieldPropertyMap'] as $field => $property) {
                 $result[$field] = [
-                    'label' => $propertyMap['fieldLabelMap'][$field] ?? $l10nFile . ':' . $field,
+                    'label' => $l10nFile . ':' . $field,
                     'tx_easyconf' => [
                         'mapper' => $propertyMap['mapper'],
                         'path' => $propertyMap['path'] . '.' . $property,

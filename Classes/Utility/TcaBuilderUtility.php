@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -28,12 +30,6 @@ class TcaBuilderUtility
         $tag = $config[0] ?? $config['tag'] ?? null;
         $additionalAttributes = $config[1] ?? $config['additionalAttributes'] ?? null;
         return ['tag' => $tag, 'additionalAttributes' => $additionalAttributes];
-    }
-
-    public static function addClearCacheForSite(array $config): array
-    {
-        $config['clearCacheForSite'] = true;
-        return $config;
     }
 
     public static function randomIdIfNull(?string $id = null): string

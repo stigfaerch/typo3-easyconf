@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -12,7 +14,6 @@ namespace Buepro\Easyconf\TcaBuilder;
 use Buepro\Easyconf\Mapper\EasyconfMapper;
 use Buepro\Easyconf\Service\Mapping;
 use Buepro\Easyconf\TcaBuilder\FieldType\HelpText;
-use Buepro\Easyconf\Utility\TcaBuilderUtility;
 use Buepro\Easyconf\Utility\TcaUtility;
 
 class Palette
@@ -48,10 +49,6 @@ class Palette
             $propertiesBuilt = array_merge([$helpProp, '--linebreak--'], $propertiesBuilt);
         }
         $paletteConfig = TcaUtility::getPalette(implode(',', $propertiesBuilt), '', $this->lineBreakPeriod);
-        if (TcaBuilderUtility::getHeaderTagConfig() !== null || $this->headerTag !== null) {
-            $paletteHeaderTagConfig = (TcaBuilderUtility::getHeaderTagConfig() ?? TcaBuilderUtility::getHeaderTagConfigFromArray([$this->headerTag]));
-            $paletteConfig = array_merge($paletteConfig, ['headerTag' => $paletteHeaderTagConfig]);
-        }
         $GLOBALS['TCA']['tx_easyconf_configuration']['palettes'][$this->propertyId] = $paletteConfig;
         $this->parentObject->addPaletteToProperties($this->propertyId);
         return $this->parentObject;

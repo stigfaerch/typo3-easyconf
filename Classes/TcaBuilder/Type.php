@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -22,8 +24,6 @@ class Type
     protected int $type;
 
     protected array $fields = [];
-
-    protected ?bool $clearCacheForSite;
 
     protected string $l10nFile;
 
@@ -82,23 +82,6 @@ class Type
     public function getConfiguration(): array
     {
         return $GLOBALS['TCA']['tx_easyconf_configuration']['types'][$this->type] ?? [];
-    }
-
-    public function isClearCacheForSite(): ?bool
-    {
-        return $this->clearCacheForSite;
-    }
-
-    public function setClearCacheForSite(): static
-    {
-        $this->clearCacheForSite = true;
-        return $this;
-    }
-
-    public function unsetClearCacheForSite(): static
-    {
-        $this->clearCacheForSite = null;
-        return $this;
     }
 
     public function map(Mapping ...$mappings): static

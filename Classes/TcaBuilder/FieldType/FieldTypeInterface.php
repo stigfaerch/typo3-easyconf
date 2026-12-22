@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -12,8 +14,6 @@ namespace Buepro\Easyconf\TcaBuilder\FieldType;
 interface FieldTypeInterface
 {
     public function __construct(?string $property = null);
-
-    //    public function setConfig(array $config): void;
 
     public function getConfig(): array;
 
