@@ -9,34 +9,55 @@
 
 namespace Buepro\Easyconf\Mapper\Service;
 
-use Symfony\Component\Yaml\Yaml;
 use TYPO3\CMS\Core\Configuration\Exception\SiteConfigurationWriteException;
-use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Core\Configuration\Loader\Exception\YamlPlaceholderException;
+use TYPO3\CMS\Core\Configuration\Loader\YamlFileLoader;
+use TYPO3\CMS\Core\Configuration\Loader\YamlPlaceholderGuard;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 class SiteSettingsService extends AbstractSiteConfigurationService
 {
 
+    /**
+     * Returns the effective settings (imports, placeholders and set defaults resolved) to show them in the form.
+     */
     public function load(): array
     {
-
         if ($this->getSite() !== null) {
             $site = $this->siteConfiguration->resolveAllExistingSites(false)[$this->getSite()->getIdentifier()] ?? null;
             if ($site !== null) {
                 return $site->getSettings()->getAll();
             }
         }
-        /** @var Site|null $site */
         return [];
+    }
+
+    /**
+     * Returns the content of settings.yaml without resolving imports and placeholders.
+     */
+    public function loadRaw(): array
+    {
+        if ($this->getSite() === null) {
+            return [];
+        }
+        $fileName = $this->configPath . '/' . $this->getSite()->getIdentifier() . '/settings.yaml';
+        if (!is_file($fileName)) {
+            return [];
+        }
+        return GeneralUtility::makeInstance(YamlFileLoader::class)
+            ->load(GeneralUtility::fixWindowsFilePath($fileName), YamlFileLoader::ALLOW_EMPTY_FILE);
     }
 
     public function write(array $siteData): void
     {
         if ($this->getSite() !== null) {
-            $yamlFileContents = Yaml::dump($siteData, 99, 2);
-            if (!GeneralUtility::writeFile($this->configPath . '/' . $this->getSite()->getIdentifier() . '/settings.yaml', $yamlFileContents, true)) {
-                throw new SiteConfigurationWriteException('Unable to write site settings in sites/' . $this->getSite()->getIdentifier() . '/' . 'settings.yaml', 1590487012);
+            // Placeholders are resolved when loading settings.yaml. Prevent introducing new ones (e.g. `%env(...)%`).
+            try {
+                GeneralUtility::makeInstance(YamlPlaceholderGuard::class, $this->loadRaw())->process($siteData);
+            } catch (YamlPlaceholderException $exception) {
+                throw new SiteConfigurationWriteException($exception->getMessage(), 1766400001, $exception);
             }
+            $this->siteWriter->writeSettings($this->getSite()->getIdentifier(), $siteData);
 
             // Invalidate the specific cache entry for this site's settings
             $this->invalidateSiteSettingsCache();

@@ -22,7 +22,16 @@ use TYPO3\CMS\Core\Utility\RootlineUtility;
 
 abstract class AbstractSiteConfigurationService implements SingletonInterface, MapperServiceInterface
 {
+    /**
+     * Returns the data used to show values in the form. It may be processed (e.g. imports merged).
+     */
     abstract public function load(): array;
+
+    /**
+     * Returns the unprocessed file content. Changes are applied to it, so imports and placeholders are kept.
+     */
+    abstract public function loadRaw(): array;
+
     abstract public function write(array $siteData): void;
 
     protected ?Site $site = null;
@@ -103,9 +112,51 @@ abstract class AbstractSiteConfigurationService implements SingletonInterface, M
 
     public function addAndSaveValue(string $path, mixed $value, string $delimiter = '.'): void
     {
-        if ($this->getSite() !== null) {
-            $data = ArrayUtility::setValueByPath($this->siteData, $path, $value, $delimiter);
-            $this->write($data);
+        if ($delimiter !== '.') {
+            $path = str_replace($delimiter, '.', $path);
         }
+        $this->persistValues([$path => $value]);
+    }
+
+    /**
+     * Applies the values to the unprocessed file content and writes it. A value is only written when it differs
+     * from the current value or is already defined in the file. Like this values from imports, defaults or
+     * placeholders aren't copied to the file just because the form containing them got saved.
+     *
+     * @param array<string, mixed> $values Values indexed by a dot separated path
+     */
+    public function persistValues(array $values): void
+    {
+        if ($this->getSite() === null) {
+            return;
+        }
+        $rawData = $this->loadRaw();
+        $changed = false;
+        foreach ($values as $path => $value) {
+            $currentValue = ArrayUtility::isValidPath($rawData, $path, '.')
+                ? ArrayUtility::getValueByPath($rawData, $path, '.')
+                : $this->getPropertyByPath($path);
+            if ($this->isSameValue($currentValue, $value)) {
+                continue;
+            }
+            $rawData = ArrayUtility::setValueByPath($rawData, $path, $value, '.');
+            $changed = true;
+        }
+        if ($changed) {
+            $this->write($rawData);
+        }
+        $this->siteData = $this->load();
+    }
+
+    /**
+     * Form values are strings, hence scalars are compared by their string representation. Like this the type of
+     * an unchanged value in the file (e.g. an integer) is kept.
+     */
+    protected function isSameValue(mixed $currentValue, mixed $value): bool
+    {
+        if (is_scalar($value) && is_scalar($currentValue)) {
+            return (string)$value === (string)$currentValue;
+        }
+        return $value === $currentValue;
     }
 }

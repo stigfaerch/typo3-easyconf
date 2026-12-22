@@ -11,8 +11,6 @@ declare(strict_types=1);
 
 namespace Buepro\Easyconf\Mapper\Service;
 
-use Symfony\Component\Yaml\Yaml;
-use TYPO3\CMS\Core\Configuration\Exception\SiteConfigurationWriteException;
 use TYPO3\CMS\Core\Configuration\Loader\YamlFileLoader;
 use TYPO3\CMS\Core\Exception;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -30,13 +28,18 @@ class SiteConfigurationService extends AbstractSiteConfigurationService
         throw new Exception('Site configuration service requires a valid site to load configuration', 1772553122);
     }
 
+    public function loadRaw(): array
+    {
+        return $this->load();
+    }
+
+    /**
+     * The site writer only changes modified keys, imports and placeholders are kept. It also clears the site cache.
+     */
     public function write(array $siteData): void
     {
         if ($this->getSite() !== null) {
-            $yamlFileContents = Yaml::dump($siteData, 99, 2);
-            if (!GeneralUtility::writeFile($this->configPath . '/' . $this->getSite()->getIdentifier() . '/config.yaml', $yamlFileContents, true)) {
-                throw new SiteConfigurationWriteException('Unable to write site configuration in sites/' . $this->getSite()->getIdentifier() . '/' . 'config.yaml', 1590487011);
-            }
+            $this->siteWriter->write($this->getSite()->getIdentifier(), $siteData, true);
         }
     }
 }

@@ -13,7 +13,6 @@ namespace Buepro\Easyconf\Mapper;
 
 use Buepro\Easyconf\Mapper\Service\AbstractSiteConfigurationService;
 use TYPO3\CMS\Core\SingletonInterface;
-use TYPO3\CMS\Core\Utility\ArrayUtility;
 
 abstract class AbstractSiteConfigurationMapper extends AbstractMapper implements SingletonInterface
 {
@@ -33,11 +32,7 @@ abstract class AbstractSiteConfigurationMapper extends AbstractMapper implements
         if (count($this->buffer) === 0) {
             return $this;
         }
-        $siteData = $this->siteConfigurationService->getSiteData();
-        foreach ($this->buffer as $path => $value) {
-            $siteData = ArrayUtility::setValueByPath($siteData, $path, $value, '.');
-        }
-        $this->siteConfigurationService->writeSiteData($siteData);
+        $this->siteConfigurationService->persistValues($this->buffer);
         return $this;
     }
 }
