@@ -214,8 +214,12 @@ class TcaUtility
         return $GLOBALS['TCA']['tx_easyconf_configuration']['columns'][$field]['tx_easyconf'] ?? null;
     }
 
-    public static function mapMapperToFormValue(string $field, bool|float|int|string $mapperValue): bool|float|int|string
+    public static function mapMapperToFormValue(string $field, bool|float|int|string $mapperValue): bool|float|int|string|null
     {
+        // An empty value is shown as "no value" in nullable fields
+        if ($mapperValue === '' && ($GLOBALS['TCA']['tx_easyconf_configuration']['columns'][$field]['config']['nullable'] ?? false)) {
+            return null;
+        }
         if (
             ($configuration = self::getColumnConfiguration($field)) !== null &&
             isset($configuration['valueMap']) && is_array($configuration['valueMap'])
@@ -225,8 +229,12 @@ class TcaUtility
         return $mapperValue;
     }
 
-    public static function mapFormToMapperValue(string $field, bool|float|int|string $formValue): bool|float|int|string
+    public static function mapFormToMapperValue(string $field, bool|float|int|string|null $formValue): bool|float|int|string
     {
+        // Nullable fields are submitted as null when they have no value
+        if ($formValue === null) {
+            return '';
+        }
         if (
             ($configuration = $GLOBALS['TCA']['tx_easyconf_configuration']['columns'][$field]['tx_easyconf']) !== null &&
             isset($configuration['valueMap']) && is_array($configuration['valueMap'])

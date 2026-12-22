@@ -118,7 +118,7 @@ class DataHandlerHook implements SingletonInterface
                     if ($mapperInstance instanceof MapperInterface) {
 
                         // Buffer all properties visible in the form
-                        if (isset($data[$columnName])) {
+                        if (array_key_exists($columnName, $data)) {
                             $mapperInstance->bufferProperty(
                                 $path,
                                 TcaUtility::mapFormToMapperValue($columnName, $data[$columnName])

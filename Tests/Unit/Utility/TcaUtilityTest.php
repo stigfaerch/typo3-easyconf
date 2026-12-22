@@ -312,4 +312,18 @@ class TcaUtilityTest extends UnitTestCase
         self::assertSame(1, TcaUtility::mapFormToMapperValue($column, $formValue));
         unset($columnTca, $GLOBALS['TCA']['tx_easyconf_configuration']);
     }
+
+    public function testNullableFieldMapsEmptyValueToNull(): void
+    {
+        $GLOBALS['TCA']['tx_easyconf_configuration']['columns'] = [
+            'nullable_number' => ['config' => ['type' => 'number', 'nullable' => true], 'tx_easyconf' => []],
+            'number' => ['config' => ['type' => 'number'], 'tx_easyconf' => []],
+        ];
+        self::assertNull(TcaUtility::mapMapperToFormValue('nullable_number', ''));
+        self::assertSame('5', TcaUtility::mapMapperToFormValue('nullable_number', '5'));
+        self::assertSame('', TcaUtility::mapMapperToFormValue('number', ''));
+        self::assertSame('', TcaUtility::mapFormToMapperValue('nullable_number', null));
+        self::assertSame('5', TcaUtility::mapFormToMapperValue('nullable_number', '5'));
+        unset($GLOBALS['TCA']['tx_easyconf_configuration']);
+    }
 }

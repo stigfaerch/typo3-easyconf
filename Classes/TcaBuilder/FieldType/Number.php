@@ -18,6 +18,7 @@ class Number extends AbstractFieldType
     protected bool $slider = false;
     protected ?int $sliderStep = 1;
     protected ?int $sliderWidth = 200;
+    protected bool $nullable = false;
 
     public function range(int $start, int $end): self
     {
@@ -44,9 +45,23 @@ class Number extends AbstractFieldType
         return $this;
     }
 
+    /**
+     * Allows an empty value. Use it when an empty constant has a meaning (e.g. "use the default"), because
+     * without it an empty field is saved as 0.
+     */
+    public function nullable(bool $nullable = true): self
+    {
+        $this->nullable = $nullable;
+        return $this;
+    }
+
     public function generateConfig(): array
     {
         $config = parent::getConfig();
+        $config['type'] = 'number';
+        if ($this->nullable) {
+            $config['nullable'] = true;
+        }
         if ($this->rangeStart !== null && $this->rangeEnd !== null) {
             $config['range'] = [
                 'lower' => $this->rangeStart,

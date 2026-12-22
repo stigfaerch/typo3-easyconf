@@ -246,6 +246,10 @@ Methods
 ``sliderWidth(int $width): self``
     Set slider width in pixels
 
+``nullable(bool $nullable = true): self``
+    Allow an empty value. Without it an empty field is saved as ``0``. Use it when an empty constant has a
+    meaning, e.g. "use the default of the template".
+
 ColorPicker
 -----------
 
