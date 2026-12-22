@@ -43,7 +43,7 @@ class HelpText extends AbstractFieldType {
 
     public function addProperties(): array
     {
-        $this->headerTag = ($this->headerTag !== null && $this->headerTag !== '') ? $this->headerTag : (TcaBuilderUtility::getHeaderTagConfig()['tag'] ?? 'h3');
+        $this->headerTag = $this->headerTag !== '' ? $this->headerTag : (TcaBuilderUtility::getHeaderTagConfig()['tag'] ?? 'h3');
         $this->headerTagAttributes = $this->headerTagAttributes ?? TcaBuilderUtility::getHeaderTagConfig()['attributes'] ?? ['class' => 'form-section-headline'];
         $field = self::randomIdIfNull($this->field);
         return [

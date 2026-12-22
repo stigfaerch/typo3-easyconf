@@ -140,12 +140,11 @@ class ConfigurationController extends ActionController
                     if ($type['pageUidFromSiteSetting'] ?? false) {
                         try {
                             $pid = ArrayUtility::getValueByPath($site->getSettings()->getAll(), $type['pageUidFromSiteSetting'], '.');
-                            if(filter_var($pid, FILTER_VALIDATE_INT) !== false) {
-                                if(is_string($pid)) {
-                                    $pid = (int)$pid;
-                                }
+                            $validatedPid = filter_var($pid, FILTER_VALIDATE_INT);
+                            if ($validatedPid !== false) {
+                                $pid = $validatedPid;
                             } else {
-                                throw new Exception('Invalid page UID: ' . $pid);
+                                throw new Exception('Invalid page UID: ' . (is_scalar($pid) ? $pid : get_debug_type($pid)));
                             }
                         } catch (MissingArrayPathException $e) {
                             $pid = null;

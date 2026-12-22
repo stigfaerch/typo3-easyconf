@@ -17,7 +17,7 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 class TcaUtilityTest extends UnitTestCase
 {
-    public static function testGetFieldsDataProvider(): array
+    public static function getFieldsDataProvider(): array
     {
         $properties = ['foo', 'bar', 'fooBar', 'subpath.to.bazBar'];
         return [
@@ -61,7 +61,7 @@ class TcaUtilityTest extends UnitTestCase
     }
 
     /**
-     * @dataProvider testGetFieldsDataProvider
+     * @dataProvider getFieldsDataProvider
      */
     public function testGetFields(array $params, array $expected): void
     {
@@ -87,6 +87,7 @@ class TcaUtilityTest extends UnitTestCase
             'path' => 'path.to.property',
             'propertyFieldMap' => $propertyFieldMap,
             'fieldPropertyMap' => array_flip($propertyFieldMap),
+            'fieldModifyMap' => [],
         ];
         self::assertSame($expected, TcaUtility::getPropertyMap(...$params));
     }
@@ -150,6 +151,10 @@ class TcaUtilityTest extends UnitTestCase
             'showitem' =>
                 '--div--;l10n.xlf:tab.foo, --palette--;;foo, bar, bar_baz, barBaz, ' .
                 '--div--;l10n.xlf:tab.sur, sur, nor',
+            'title' => 'l10n.xlf:type_0_title',
+            'subtitle' => 'l10n.xlf:type_0_subtitle',
+            'description' => 'l10n.xlf:type_0_description',
+            'cardIcon' => '',
         ];
         self::assertSame($expected, TcaUtility::getType($tabs, $l10nFile));
     }
@@ -189,7 +194,7 @@ class TcaUtilityTest extends UnitTestCase
         self::assertSame($expected, $columns);
     }
 
-    public static function testExcludePropertiesDataProvider(): array
+    public static function excludePropertiesDataProvider(): array
     {
         $propertyList = 'foo, bar, fooBar, foo_bar';
         return [
@@ -203,7 +208,7 @@ class TcaUtilityTest extends UnitTestCase
     }
 
     /**
-     * @dataProvider testExcludePropertiesDataProvider
+     * @dataProvider excludePropertiesDataProvider
      */
     public function testExcludeProperties(string $propertyList, string $excluded, string $expected): void
     {

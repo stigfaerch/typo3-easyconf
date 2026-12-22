@@ -5,7 +5,7 @@ namespace Buepro\Easyconf\TcaBuilder\FieldType;
 class CheckBox extends AbstractFieldType
 {
     protected string|int $cols = 1;
-    /** @var bool|array<bool>  */
+    /** @var array<mixed> */
     protected array $options = [];
     protected null|array|bool $invertStateDisplay = null;
 

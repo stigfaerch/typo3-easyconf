@@ -12,7 +12,7 @@ class AbstractFieldType implements FieldTypeInterface
 
     protected array $properties = [];
 
-    public function __invoke($helpText = ''): array
+    public function __invoke(string $helpText = ''): array
     {
         return $this->build($helpText);
     }
@@ -21,7 +21,6 @@ class AbstractFieldType implements FieldTypeInterface
 
     public function __construct(readonly ?string $field = null)
     {
-        return $this;
     }
 
     public function getField(): ?string

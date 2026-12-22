@@ -120,10 +120,7 @@ class Type
         $newPropertiesForPropertyMap = [];
         $newProperties = [];
         $modify = [];
-        /**
-         * @var  $key
-         * @var AbstractFieldType $object
-         */
+        /** @var AbstractFieldType $object */
         foreach ($mapping->getFieldTypes() as $key => $object) {
             switch (get_class($object)) {
                 case Linebreak::class:
