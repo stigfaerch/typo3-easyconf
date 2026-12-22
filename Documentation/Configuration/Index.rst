@@ -6,12 +6,6 @@
 Configuration
 =============
 
-..  toctree::
-    :maxdepth: 2
-    :titlesonly:
-
-    UsingTcaBuilder
-
 Agency information
 ==================
 
@@ -128,3 +122,10 @@ The above TypoScript constant definition would result in:
 
 As demonstrated all constants appearing on the right side from the equal (=)
 sign become substituted.
+
+..  toctree::
+    :maxdepth: 2
+    :titlesonly:
+    :hidden:
+
+    UsingTcaBuilder
