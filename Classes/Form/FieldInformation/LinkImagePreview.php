@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the composer package buepro/typo3-easyconf.
  *
@@ -10,40 +12,58 @@
 namespace Buepro\Easyconf\Form\FieldInformation;
 
 use TYPO3\CMS\Backend\Form\AbstractNode;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\LinkHandling\LinkService;
+use TYPO3\CMS\Core\Resource\FileInterface;
+use TYPO3\CMS\Core\Resource\ProcessedFile;
 
+/**
+ * Shows a preview for a link field pointing to an image file (e.g. `t3://file?uid=1`).
+ */
 class LinkImagePreview extends AbstractNode
 {
+    protected const PROCESSED_EXTENSIONS = ['gif', 'jpg', 'jpeg', 'tif', 'tiff', 'bmp', 'png', 'webp'];
 
-    public function __construct(private readonly \TYPO3\CMS\Core\LinkHandling\LinkService $linkService, private readonly \TYPO3\CMS\Core\Resource\ResourceFactory $resourceFactory)
+    public function __construct(private readonly LinkService $linkService)
     {
     }
 
-    /**
-     * @inheritDoc
-     */
     public function render(): array
     {
-        if ($file = $this->linkService->resolve($this->data['parameterArray']['itemFormElValue'])['file'] ?? false) {
-            if (GeneralUtility::inList('gif,jpg,jpeg,tif,tiff,bmp,png', strtolower($file->getExtension()))) {
-                $thumbUrl = $file->process(\TYPO3\CMS\Core\Resource\ProcessedFile::CONTEXT_IMAGECROPSCALEMASK, [
-                    'width' => '450m',
-                    'height' => 300,
-                    'additionalParameters' => '-quality 50'
-                ])->getPublicUrl();
-            } elseif (strtolower($file->getExtension()) === 'svg') {
-                $fileObject = $this->resourceFactory->getFileObjectFromCombinedIdentifier($file->getCombinedIdentifier());
-                if ($fileObject !== null && $fileObject->getPublicUrl() !== null) {
-                    $thumbUrl = $GLOBALS['TYPO3_REQUEST']->getUri()->getScheme() . '://' . $GLOBALS['TYPO3_REQUEST']->getUri()->getHost() . urldecode($fileObject->getPublicUrl());
-                }
-            } else {
-                $content = '';
-            }
-            if ($thumbUrl ?? false) {
-                $content = '<div class="col-md-12"><div style="width: 450px; height:300px; background-color:#bbbbbb"><div style="width: 450px; height:300px; background-image: url(\'' . $thumbUrl . '\'); background-position: left center; background-size: contain;
-                background-repeat: no-repeat;"/></div></div>';
-            }
+        $value = (string)($this->data['parameterArray']['itemFormElValue'] ?? '');
+        if ($value === '') {
+            return ['html' => ''];
         }
-        return ['html' => $content ?? ''];
+        try {
+            $file = $this->linkService->resolve($value)['file'] ?? null;
+            $url = $file instanceof FileInterface ? $this->getPreviewUrl($file) : null;
+        } catch (\Throwable) {
+            // The linked file might not exist anymore
+            $url = null;
+        }
+        if ($url === null || $url === '') {
+            return ['html' => ''];
+        }
+        return [
+            'html' => sprintf(
+                '<div class="col-md-12"><img src="%s" alt="" style="max-width: 450px; max-height: 300px; ' .
+                'background-color: #bbbbbb; object-fit: contain;"></div>',
+                htmlspecialchars($url)
+            ),
+        ];
+    }
+
+    protected function getPreviewUrl(FileInterface $file): ?string
+    {
+        $extension = strtolower($file->getExtension());
+        if ($extension === 'svg') {
+            return $file->getPublicUrl();
+        }
+        if (in_array($extension, self::PROCESSED_EXTENSIONS, true) && method_exists($file, 'process')) {
+            return $file->process(ProcessedFile::CONTEXT_IMAGECROPSCALEMASK, [
+                'maxWidth' => 450,
+                'maxHeight' => 300,
+            ])->getPublicUrl();
+        }
+        return null;
     }
 }
