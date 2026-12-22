@@ -197,11 +197,14 @@ class TypoScriptConstantMapper extends AbstractMapper implements SingletonInterf
             $constants = implode("\r\n", $parts);
         }
         $constants .= sprintf("\r\n\r\n%s", $tokenAndImportStatement);
-        $GLOBALS['BE_USER']->user['admin'] = true;
+        // `sys_template` can only be modified by admins. To add the import statement an admin copy of the current
+        // user is used for this operation only, the current user is not modified.
+        $adminUser = clone $GLOBALS['BE_USER'];
+        $adminUser->user['admin'] = 1;
         /** @var DataHandler $dataHandler */
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $recData['sys_template'][(int)$this->typoScriptService->getTemplateRow()['uid']]['constants'] = $constants;
-        $dataHandler->start($recData, []);
+        $dataHandler->start($recData, [], $adminUser);
         $dataHandler->process_datamap();
     }
 }

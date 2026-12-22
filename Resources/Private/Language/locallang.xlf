@@ -68,6 +68,21 @@
 			<trans-unit id="fieldValue.reset.description" resname="fieldValue.reset.description">
 				<source>Click to restore the default value.</source>
 			</trans-unit>
+			<trans-unit id="createPage.working" resname="createPage.working">
+				<source>Working...</source>
+			</trans-unit>
+			<trans-unit id="createPage.success.title" resname="createPage.success.title">
+				<source>Page created</source>
+			</trans-unit>
+			<trans-unit id="createPage.success.message" resname="createPage.success.message">
+				<source>The page has been created.</source>
+			</trans-unit>
+			<trans-unit id="createPage.error.title" resname="createPage.error.title">
+				<source>Error</source>
+			</trans-unit>
+			<trans-unit id="createPage.error.message" resname="createPage.error.message">
+				<source>The page could not be created.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

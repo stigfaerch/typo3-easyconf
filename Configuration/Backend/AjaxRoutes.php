@@ -13,6 +13,6 @@ return [
     'easyconf_ajaxform_createpage' => [
         'path' => '/easyconf/ajaxform/create-page',
         'target' => AjaxFormController::class . '::createPage',
-//        'inheritAccessFromModule' => 'my_module',
+        'inheritAccessFromModule' => 'web_Easyconf',
     ],
 ];
