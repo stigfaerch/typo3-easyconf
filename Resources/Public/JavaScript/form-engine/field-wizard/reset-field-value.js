@@ -1,54 +1,36 @@
-/*
- * This file is part of the TYPO3 CMS project.
- *
- * It is free software; you can redistribute it and/or modify it under
- * the terms of the GNU General Public License, either version 2
- * of the License, or any later version.
- *
- * For the full copyright and license information, please read the
- * LICENSE.txt file that was distributed with this source code.
- *
- * The TYPO3 project - inspiring people to share!
+import DocumentService from '@typo3/core/document-service.js';
+import RegularEvent from '@typo3/core/event/regular-event.js';
+
+/**
+ * Restores the default value of a field: adds a hidden field with the value `??` that is processed when the
+ * record is saved.
  */
-import DocumentService from "@typo3/core/document-service.js";
-import RegularEvent from "@typo3/core/event/regular-event.js";
-
-var States;
-!function (e) {
-    e.CUSTOM = "custom"
-}(States || (States = {}));
-
 class ResetFieldValue {
-    constructor(e,r) {
-        DocumentService.ready().then((() => {
-            this.registerEventHandler(e,r)
-        }))
+    constructor(nameAttributeToMatch, resetId, message) {
+        DocumentService.ready().then(() => {
+            this.registerEventHandler(nameAttributeToMatch, resetId, message);
+        });
     }
 
-    registerEventHandler(nameAttributeToMatch, resetId) {
-        const resetIdElement = document.querySelector('a#' + resetId);
-
-        const callBack = function (e) {
+    registerEventHandler(nameAttributeToMatch, resetId, message) {
+        const resetIdElement = document.getElementById(resetId);
+        if (!resetIdElement) {
+            return;
+        }
+        const clickEvent = new RegularEvent('click', (e) => {
             e.preventDefault();
             const inputHidden = document.createElement('input');
             inputHidden.setAttribute('name', nameAttributeToMatch);
             inputHidden.setAttribute('type', 'hidden');
-            inputHidden.value = '??'
+            inputHidden.value = '??';
 
             const span = document.createElement('span');
-            span.innerHTML = '&nbsp;Gem for at gennemføre gendannelse af oprindelig værdi.'
+            span.textContent = '\u00a0' + message;
 
             resetIdElement.after(span);
             resetIdElement.after(inputHidden);
-        }
-
-        const oneTimeCallback = function (e) {
-            callBack(e);
             clickEvent.release();
-        }
-
-        const clickEvent = new RegularEvent("click", oneTimeCallback);
-
+        });
         clickEvent.bindTo(resetIdElement);
     }
 }

@@ -68,6 +68,9 @@
 			<trans-unit id="fieldValue.reset.description" resname="fieldValue.reset.description">
 				<source>Click to restore the default value.</source>
 			</trans-unit>
+			<trans-unit id="fieldValue.reset.saveToApply" resname="fieldValue.reset.saveToApply">
+				<source>Save to restore the default value.</source>
+			</trans-unit>
 			<trans-unit id="createPage.working" resname="createPage.working">
 				<source>Working...</source>
 			</trans-unit>

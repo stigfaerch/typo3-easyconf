@@ -37,11 +37,12 @@ class ResetFieldButton extends AbstractNode
             return ['html' => ''];
         }
         $iconPath = \TYPO3\CMS\Core\Utility\PathUtility::getPublicResourceWebPath('EXT:core/Resources/Public/Icons/T3Icons/svgs/actions/actions-undo.svg');
+        $label = $GLOBALS['LANG']->sL('LLL:EXT:easyconf/Resources/Private/Language/locallang.xlf:fieldValue.reset.description');
+        $message = $GLOBALS['LANG']->sL('LLL:EXT:easyconf/Resources/Private/Language/locallang.xlf:fieldValue.reset.saveToApply');
         $result['javaScriptModules'][] = JavaScriptModuleInstruction::create(
             '@buepro/easyconf/form-engine/field-wizard/reset-field-value.js'
-        )->instance($fieldElementName, $resetId);
+        )->instance($fieldElementName, $resetId, $message);
 
-        $label = $GLOBALS['LANG']->sL('LLL:EXT:easyconf/Resources/Private/Language/locallang.xlf:fieldValue.reset.description');
         $svg = GeneralUtility::makeInstance(IconFactory::class)->getIcon('actions-undo', IconSize::SMALL)->render();
         $result['html'] = '<a href="#" title="' . htmlspecialchars($label) . '" id="' . $resetId . '" class="btn btn-default" style="margin-top: 0.5em; padding:0!important; width:24px; height:24px;">' . $svg . '</a>';
         return $result;
